@@ -1,0 +1,23 @@
+name: Build P26Type
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -q P26Type*.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - run: gradle :app:assembleRelease
+        working-directory: P26Type
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P26Type-APK
+          path: P26Type/app/build/outputs/apk/release/app-release.apk
